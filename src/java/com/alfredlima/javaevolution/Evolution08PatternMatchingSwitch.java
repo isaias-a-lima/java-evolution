@@ -4,15 +4,16 @@ public class Evolution08PatternMatchingSwitch {
 
     public static void main(String[] args) {
 
-        //Java 8
-        System.out.println(processJava8("129"));
-        System.out.println(processJava8(345));
-        System.out.println(processJava8(null));
+        Object[] values = {"129", 345, null, 12.5};
 
-        //Java 21
-        System.out.println(processJava21("129"));
-        System.out.println(processJava21(345));
-        System.out.println(processJava21(null));
+        for (Object value : values) {
+            int java8 = processJava8(value);
+            int java21 = processJava21(value);
+
+            System.out.println("Java 8: " + java8);
+            System.out.println("Java 21: " + java21);
+            System.out.println(java8 == java21);
+        }
 
     }
 
@@ -20,11 +21,11 @@ public class Evolution08PatternMatchingSwitch {
         if (value instanceof String) {
             String text = (String) value;
             return text.length();
-        } else if (value instanceof  Integer) {
+        } else if (value instanceof Integer) {
             Integer number = (Integer) value;
-            return  number;
+            return number;
         } else {
-            return  0;
+            return 0;
         }
     }
 
